@@ -1,0 +1,48 @@
+create database SaúdeConecta; -- Não utilizamos acentos e símbolos; preferencialmente, usar o padrão "snake_case"
+use SaúdeConecta;
+
+create table paciente ( -- id precisa ser número
+iddopaciente int not null,
+nomedopaciente varchar (100), primary key -- !!!
+pacientecpf varchar (100),
+consultasagendadas varchar(100), -- consultas devem ter sua tabela única
+datadeascimento date
+);
+
+
+  create table cirurgias( -- Falta o ID também, mais informações
+sirurgiasdisponiveis int,
+sirurgiasid int not null,
+sirurgiaslivres int,
+CONSTRAINT fK_iddopaciente FOREIGN KEY (paciente)
+);
+
+
+  create table exames( -- ID precisa ser número, há espaço no nome das colunas, o exame não precisa ser separado, uma coluna "exame_resultado" como text pode ser o suficiente
+  examesagendados  varchar(100) primary key, 
+  ezamedeurima varchar (50),
+  ezamedefezes varchar (50)
+  );
+  
+
+  create table consultas( -- ID e informações
+  listadepaciente (varchar) primary key,
+  fichadopaciente varchar (100),
+  consultasagendadas int not null
+  );
+  
+  
+  create table internados( -- ID e informações
+  maquaslivres int not null,
+  numerodepacientesinternados int,
+ tempointernado date,
+ visitas varchar(100)
+  );
+  
+  -- precisa das FOREIGN KEYS
+  
+  create table cadastrosdosvisitantes(
+  nomedovisitante varchar(100),
+  iddovisitante int,
+  cpfdovisitante int not null
+  );
